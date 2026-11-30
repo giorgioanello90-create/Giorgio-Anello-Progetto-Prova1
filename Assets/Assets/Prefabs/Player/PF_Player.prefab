@@ -241,7 +241,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 71358b8194a784342b61dded67fb1fb5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Giocatore
-  nomePersonaggio: Personaggio
+  nomePersonaggio: Giampiero il Guerriero
 --- !u!114 &2944571900927443223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -267,8 +267,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 01cb054ba44ced147af29f94ec9055f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttaccoPersonaggio
-  distanzaColpo: 0.55
-  raggioColpo: 0.45
+  distanzaColpo: 1
+  raggioColpo: 0.5
   intervalloAttacchi: 0.8
   layerBersagli:
     serializedVersion: 2
