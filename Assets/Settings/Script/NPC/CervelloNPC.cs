@@ -23,11 +23,15 @@ public class CervelloNPC : MonoBehaviour
     [SerializeField] private float tempoUltimaPosizione = 4f;
     [Header("Ritorno")]
     [SerializeField] private float velocitaRitorno = 2.5f;
+    [Header("Attacco")]
+    [SerializeField] private float distanzaAttacco = 0.85f;
     [Header("Debug")]
     [SerializeField] private bool mostraTransizione = true;
-    
+
     private MovimentoNPC movimento;
     private RilevamentoNPC rilevamento;
+    private AttaccoPersonaggio attacco;
+    private StatistichePersonaggio statistiche;
     private Vector2 centroMovimento;
     private Vector2 ultimaPosizioneNota;
     private IStatoNPC statoNormale;
@@ -36,11 +40,14 @@ public class CervelloNPC : MonoBehaviour
     private StatoUltimaPosizione statoUltimaPosizione;
     private StatoRicerca statoRicerca;
     private StatoRitorno statoRitorno;
+    private StatoAttacco statoAttacco;
 
     private void Awake()
     {
         movimento = GetComponent<MovimentoNPC>();
         rilevamento = GetComponent<RilevamentoNPC>();
+        attacco = GetComponent<AttaccoPersonaggio>();
+        statistiche = GetComponent<StatistichePersonaggio>();
         centroMovimento = transform.position;
     }
 
@@ -55,31 +62,41 @@ public class CervelloNPC : MonoBehaviour
                 statoNormale = new StatoPattuglia(movimento, puntiPattuglia, pausaMinima, pausaMassima);
                 break;
             case ModalitaNPC.Casuale:
-                statoNormale = new StatoCasuale(movimento, centroMovimento, raggioMovimento,raggioControlloOstacoli, ostacoli, pausaMinima, pausaMassima);
+                statoNormale = new StatoCasuale(movimento, centroMovimento, raggioMovimento, raggioControlloOstacoli, ostacoli, pausaMinima, pausaMassima);
                 break;
             default:
                 statoNormale = new StatoFermo(movimento);
                 break;
         }
-        if(GetComponent<Nemico>() != null && rilevamento != null)
+        if (GetComponent<Nemico>() != null && rilevamento != null)
         {
             statoInseguimento = new StatoInseguimento(movimento, rilevamento, velocitaInseguimento, distanzaArresto);
             statoUltimaPosizione = new StatoUltimaPosizione(movimento, tempoUltimaPosizione, raggioControlloOstacoli, ostacoli);
             statoRicerca = new StatoRicerca(movimento, durataRicerca, raggioRicerca, raggioControlloOstacoli, ostacoli, pausaMinima, pausaMassima);
             StatoPattuglia pattuglia = statoNormale as StatoPattuglia;
             statoRitorno = new StatoRitorno(movimento, pattuglia, centroMovimento, velocitaRitorno, raggioControlloOstacoli, ostacoli);
-
+            if (attacco != null)
+            {
+                statoAttacco = new StatoAttacco(movimento, rilevamento, attacco);
+            }
         }
         CambiaStato(statoNormale);
     }
 
     private void Update()
     {
-        if (statoAttuale == null) { return;  }
+        if (statoAttuale == null) { return; }
 
-        if (statoInseguimento != null)
+        if (statistiche != null && statistiche.VitaAttuale <= 0)
         {
-            if (rilevamento == null || !rilevamento.isActiveAndEnabled)
+            enabled = false;
+            return;
+        }
+        bool attaccoInCorso = statoAttuale == statoAttacco && attacco != null && attacco.StaAttaccando;
+
+        if (statoInseguimento != null && !attaccoInCorso)
+        {
+            if (rilevamento == null || !rilevamento.isActiveAndEnabled || !rilevamento.BersaglioAttivo)
             {
                 CambiaStato(statoNormale);
             }
@@ -89,11 +106,19 @@ public class CervelloNPC : MonoBehaviour
                 bool vede = rilevamento.VedeBersaglio(inAllerta);
                 if (vede)
                 {
-                    // La memoria del bersaglio cambia solo quando è visibile.
                     ultimaPosizioneNota = rilevamento.PosizioneBersaglio;
-                    CambiaStato(statoInseguimento);
+                    float distanza = Vector2.Distance(movimento.Posizione, ultimaPosizioneNota);
+
+                    if (statoAttacco != null && distanza <= distanzaAttacco)
+                    {
+                        CambiaStato(statoAttacco);
+                    }
+                    else
+                    {
+                        CambiaStato(statoInseguimento);
+                    }
                 }
-                else if(statoAttuale == statoInseguimento)
+                else if (statoAttuale == statoInseguimento || statoAttuale == statoAttacco)
                 {
                     statoUltimaPosizione.ImpostaDestinazione(ultimaPosizioneNota);
                     CambiaStato(statoUltimaPosizione);
@@ -101,7 +126,7 @@ public class CervelloNPC : MonoBehaviour
             }
         }
         statoAttuale.Aggiorna();
-        if(statoAttuale == statoUltimaPosizione && statoUltimaPosizione.Terminato)
+        if (statoAttuale == statoUltimaPosizione && statoUltimaPosizione.Terminato)
         {
             Vector2 centroRicerca = statoUltimaPosizione.Raggiunto ? ultimaPosizioneNota : movimento.Posizione;
             statoRicerca.ImpostaCentro(centroRicerca);
@@ -111,7 +136,7 @@ public class CervelloNPC : MonoBehaviour
         {
             CambiaStato(statoRitorno);
         }
-        else if(statoAttuale == statoRitorno && statoRitorno.Terminato)
+        else if (statoAttuale == statoRitorno && statoRitorno.Terminato)
         {
             CambiaStato(statoNormale);
         }
@@ -119,13 +144,12 @@ public class CervelloNPC : MonoBehaviour
 
     private void CambiaStato(IStatoNPC nuovoStato)
     {
-        if(nuovoStato == null || statoAttuale == nuovoStato) { return;  }
-        if(statoAttuale != null)
+        if (nuovoStato == null || statoAttuale == nuovoStato) { return; }
+        if (statoAttuale != null)
         {
             statoAttuale.Esci();
         }
         statoAttuale = nuovoStato;
-        // Ogni stato gestisce autonomamente il proprio ingresso.
         statoAttuale.Entra();
         if (mostraTransizione)
         {
@@ -135,21 +159,21 @@ public class CervelloNPC : MonoBehaviour
 
     private void OnEnable()
     {
-        if(statoNormale != null && statoAttuale == null)
+        if (statoNormale != null && statoAttuale == null)
         {
-            CambiaStato(statoNormale);
+            CambiaStato(statoAttuale);
         }
     }
 
     private void OnDisable()
     {
-        if(statoAttuale != null)
+        if (statoAttuale != null)
         {
             statoAttuale.Esci();
             statoAttuale = null;
         }
 
-        if(movimento != null)
+        if (movimento != null)
         {
             movimento.Ferma();
         }
