@@ -21,6 +21,7 @@ GameObject:
   - component: {fileID: 4420110556457627871}
   - component: {fileID: 2361044052198185016}
   - component: {fileID: 6384545958063177724}
+  - component: {fileID: -2654913029332288556}
   - component: {fileID: 6498313623343047978}
   m_Layer: 0
   m_Name: PF_Player
@@ -301,6 +302,18 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MortePersonaggio
   pannelloGameOver: {fileID: 0}
+--- !u!114 &-2654913029332288556
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685740066795469373}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3906ac9c8eae5b84c91a9e22e97c070b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::InterazioneQuestGiocatore
 --- !u!114 &6498313623343047978
 MonoBehaviour:
   m_ObjectHideFlags: 0
