@@ -16962,8 +16962,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 14
-  m_fontSizeBase: 14
+  m_fontSize: 10
+  m_fontSizeBase: 10
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -197648,7 +197648,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3d1c88d5e9f28dd44a70c5df96e6eb90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GeneratoreNemici
-  prefabNemico: {fileID: 814774446}
+  prefabNemico: {fileID: 3724216253853915970, guid: 027d95548ff3b8648840320f7937df0c, type: 3}
   giocatore: {fileID: 904463193}
   puntiGenerazione:
   - {fileID: 35755470}
@@ -220015,11 +220015,6 @@ Tilemap:
     e31: 0
     e32: 0
     e33: 1
---- !u!1 &814774446 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 3724216253853915970, guid: 027d95548ff3b8648840320f7937df0c, type: 3}
-  m_PrefabInstance: {fileID: 1023913940359094063}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &818685930
 GameObject:
   m_ObjectHideFlags: 0
@@ -264763,7 +264758,7 @@ RectTransform:
   m_GameObject: {fileID: 1710355831}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1.8326, y: 1.8326, z: 1.8326}
+  m_LocalScale: {x: 1.4406605, y: 1.4406605, z: 1.4406605}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 311890189}
@@ -264775,7 +264770,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 13, y: -53}
+  m_AnchoredPosition: {x: 16.842, y: -53.901}
   m_SizeDelta: {x: 150, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1710355833
@@ -278923,7 +278918,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Testo Dialogo
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 5302535af1044152a457ed104f1f4b91, type: 2}
   m_sharedMaterial: {fileID: 2164040, guid: 5302535af1044152a457ed104f1f4b91, type: 2}
@@ -278950,8 +278945,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 10
-  m_fontSizeBase: 10
+  m_fontSize: 8
+  m_fontSizeBase: 8
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -286931,7 +286926,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3724216253853915970, guid: 027d95548ff3b8648840320f7937df0c, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6793195692240203389, guid: 027d95548ff3b8648840320f7937df0c, type: 3}
       propertyPath: m_LocalPosition.x
