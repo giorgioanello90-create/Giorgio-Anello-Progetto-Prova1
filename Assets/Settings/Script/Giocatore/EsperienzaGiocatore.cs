@@ -16,7 +16,7 @@ public class EsperienzaGiocatore : MonoBehaviour
     public event Action ProgressioneModificata;
     public event Action<int> LivelloAumentato;
     private StatistichePersonaggio statistiche;
-    
+
     private void Awake()
     {
         statistiche = GetComponent<StatistichePersonaggio>();
@@ -24,15 +24,22 @@ public class EsperienzaGiocatore : MonoBehaviour
 
     public void AggiungiEsperienza(int quantita)
     {
-        if(quantita <= 0 || statistiche.VitaAttuale <= 0) { return;  }
+        if (quantita <= 0 || statistiche.VitaAttuale <= 0) { return; }
         Esperienza += quantita;
-        while(Esperienza >= EsperienzaNecessaria)
+        while (Esperienza >= EsperienzaNecessaria)
         {
             Esperienza -= EsperienzaNecessaria;
             Livello++;
             statistiche.AumentaStatistiche(bonusVita, bonusForza, bonusDifesa);
             LivelloAumentato?.Invoke(Livello);
         }
+        ProgressioneModificata?.Invoke();
+    }
+
+    public void RipristinaValori(int livello, int esperienza)
+    {
+        Livello = Mathf.Max(1, livello);
+        Esperienza = Mathf.Clamp(esperienza, 0, EsperienzaNecessaria - 1);
         ProgressioneModificata?.Invoke();
     }
 

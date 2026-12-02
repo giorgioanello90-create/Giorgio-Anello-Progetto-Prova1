@@ -1,4 +1,5 @@
 using System;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class Missione : MonoBehaviour
@@ -18,6 +19,11 @@ public abstract class Missione : MonoBehaviour
     [SerializeField] private string dialogoCompletata;
     [Header("Giocatore")]
     [SerializeField] protected BersaglioGiocatore giocatore;
+
+    [Header("Salvataggio")]
+    [SerializeField] private string idMissione = "quest";
+    public string Id => idMissione;
+
     public StatoMissione Stato { get; private set; } = StatoMissione.NonAccettata;
     public string Titolo => titolo;
     public string Descrizone => descrizione;
@@ -85,5 +91,19 @@ public abstract class Missione : MonoBehaviour
         NotificaModifica();
         return true;
     }
-}
 
+    public virtual DatiMissione CreaDati()
+    {
+        return new DatiMissione
+        {
+            id = Id,
+            stato = (int)Stato
+        };
+    }
+
+    public virtual void Ripristina(DatiMissione dati)
+    {
+        Stato = (StatoMissione)dati.stato;
+        NotificaModifica();
+    }
+}

@@ -193988,6 +193988,7 @@ MonoBehaviour:
   dialogoDaConsegnare: "Vai verso il bosco, vengono da l\xEC a giudicare dal fetore!"
   dialogoCompletata: LAUDAMUS!!!
   giocatore: {fileID: 904463193}
+  idMissione: quest
   prefabNemico: {fileID: 3724216253853915970, guid: 027d95548ff3b8648840320f7937df0c, type: 3}
   puntiGenerazione:
   - {fileID: 1776910077}
@@ -198697,7 +198698,8 @@ MonoBehaviour:
   dialogoDaConsegnare: Fosse stato per quei Goblin saremmo rimasti senza scorte per
     l'inverno, grazie!
   dialogoCompletata: LAUDAMUS!!!
-  giocatore: {fileID: 7507206562825391927, guid: ecaa6abc0d4ca6046b97044a67d56d88, type: 3}
+  giocatore: {fileID: 904463193}
+  idMissione: quest
   prefabNemico: {fileID: 3724216253853915970, guid: 027d95548ff3b8648840320f7937df0c, type: 3}
   puntiGenerazione:
   - {fileID: 1738732747}
@@ -228465,7 +228467,7 @@ Tilemap:
       - {fileID: -2664502254669432612, guid: 52098a40d7f00f74fab9019f10258d3c, type: 3}
       - {fileID: 2339070538383146887, guid: 52098a40d7f00f74fab9019f10258d3c, type: 3}
       - {fileID: 1794980880798166544, guid: 52098a40d7f00f74fab9019f10258d3c, type: 3}
-      m_AnimationSpeed: 10
+      m_AnimationSpeed: 10.000001
       m_AnimationTimeOffset: 0
       m_Flags: 0
   - first: {x: -4, y: -10, z: 0}
@@ -288447,6 +288449,7 @@ MonoBehaviour:
   dialogoDaConsegnare: Miiii che pauraaaaa!!!
   dialogoCompletata: LAUDAMUS!!!
   giocatore: {fileID: 904463193}
+  idMissione: quest
   nomeLuogo: rovine
   areaDestinazione: {fileID: 1941036887}
 --- !u!1 &2055206063
