@@ -21,7 +21,7 @@ GameObject:
   - component: {fileID: 4381707285919118947}
   - component: {fileID: 1455121647489611292}
   - component: {fileID: 864893349398042662}
-  m_Layer: 0
+  m_Layer: 11
   m_Name: NPC_Nemico
   m_TagString: Nemici
   m_Icon: {fileID: 0}
@@ -248,6 +248,7 @@ MonoBehaviour:
   raggioRicerca: 3
   tempoUltimaPosizione: 4
   velocitaRitorno: 2.5
+  distanzaAttacco: 0.85
   mostraTransizione: 1
 --- !u!114 &4831506954616814984
 MonoBehaviour:

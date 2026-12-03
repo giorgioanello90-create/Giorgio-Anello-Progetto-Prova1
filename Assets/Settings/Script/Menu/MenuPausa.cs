@@ -13,7 +13,7 @@ public class MenuPausa : MonoBehaviour
     [SerializeField] private TextMeshProUGUI testoEsito;
 
     [Header("Salvataggi")]
-    //[SerializeField] private SistemaSalvataggio salvataggi;
+    [SerializeField] private SistemaSalvataggio salvataggi;
     [SerializeField] private StatistichePersonaggio statisticheGiocatore;
 
     private InputAction azionePausa;
@@ -36,7 +36,7 @@ public class MenuPausa : MonoBehaviour
     private void Update()
     {
         if (!azionePausa.WasCompletedThisFrame()) return;
-        if (!inPausa && statisticheGiocatore != null && statisticheGiocatore.VitaAttuale <= 0) return; //TODO aggiungere statistichegiocatore e check sulla vita pg morto.
+        if (!inPausa && statisticheGiocatore != null && statisticheGiocatore.VitaAttuale <= 0) return;
         if (pannelloImpostazioni.activeSelf)
         {
             ChiudiImpostazioni();
@@ -89,14 +89,14 @@ public class MenuPausa : MonoBehaviour
 
     public void SalvaPartita()
     {
-        testoEsito.text = inPausa //TODO
+        testoEsito.text = salvataggi != null && salvataggi.Salva()
             ? "Partita Salvata"
             : "Impossibile salvare";
     }
 
     public void CaricaPartita()
     {
-        if (!inPausa)
+        if (salvataggi == null || !ArchivioSalvataggi.PreparaCaricamento())
         {
             testoEsito.text = "Nessun salvataggio valido";
             return;
@@ -109,7 +109,7 @@ public class MenuPausa : MonoBehaviour
     {
         GestoreImpostazioni.Istanza?.Salva();
         Riprendi();
-        // Caricare nuova partita modificando stato salvataggio a 0;
+        ArchivioSalvataggi.NuovaPartita();
         SceneManager.LoadScene("MainMenu");
     }
 
